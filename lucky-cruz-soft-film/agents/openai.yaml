@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lucky & Cruz · 柔彩胶片"
+  short_description: "按东京双集高光修正版做低反差电影调色，保留自然绿、肤色与亮部细节"
+  default_prompt: "请用 $lucky-cruz-soft-film 为当前项目做柔彩胶片调色，先对照代表镜头，再逐镜头检查高光和荧光色，保留原工程。"
