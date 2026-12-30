@@ -1,29 +1,29 @@
 ---
 name: lucky-cruz-soft-film
-description: 为 Lucky 与 Cruz 的旅行 Vlog 做柔彩胶片调色。用户提到东京双集同款、自然绿无黑柔、压荧光、柔和复古电影色或逐镜修正过曝时使用。支持 Final Cut Pro 原生调色与 FCPXML 参数检查。仅处理指定画面和调色，不代替剪辑、配音或发布。
+description: Grade Lucky & Cruz travel vlogs in Final Cut Pro using a soft, vintage film look. Use for requests to match the Tokyo Walks grade, preserve natural greens, avoid diffusion, tame neon colors, or correct bright highlights shot by shot. Supports native Color Adjustments and FCPXML inspection. Limit changes to the requested image and color work.
 ---
 
-# Lucky 与 Cruz 的柔彩胶片
+# Lucky & Cruz Soft Film
 
-以《东京散步》双集「柔彩高光修正」为风格参考。默认保留自然绿、柔和反差、暖米色高光、克制的青灰阴影。暗部有细节，黑衣仍有重量。用户当次指定的风格、范围和交付优先。
+Use the highlight-corrected edition of *Tokyo Walks* as the visual reference. Aim for natural greens, gentle contrast, warm ivory highlights, and restrained blue-gray shadows. Keep detail in dark areas while giving black clothing enough depth. Prioritize the current request over these defaults.
 
-## 先对照，再决定
+## Establish a baseline
 
-1. 确认正在使用的剪辑版本和范围。用户指着单镜头说“这个”时，先按该镜头处理。保留原版，调色从已确认基线复制，避免叠加上轮被退回的效果。
-2. 看 [实帧与参数索引](references/look.md)。选新素材中人物、绿植、白衣、海天、室内窗光、夜招牌等代表帧，按实际场景取舍。确认色彩空间、监看转换、相机 LUT 和已有调色。先匹配相机、白平衡和曝光，再做风格。Log、HDR 素材先按目标色彩管理处理。
-3. 在副本用原生 Color Adjustments 或对应工具。每次先做少量代表镜头，按同一播放时间和同一监看条件对照。需要批处理 FCPXML 时读 [脚本操作](references/workflow.md)。
-4. 以实际可见的镜头为单位处理，穿插 B-roll 时按重叠区间切分调整层。让字幕、店名、地址和图形位于调色上方。镜头运动中检查前、中、后及最亮帧，避免亮度在切点跳变。
+1. Confirm the edit and scope. If the user points to one shot, start there. Preserve the original and work from a copy of the last approved grade. Avoid stacking previously rejected effects.
+2. Read the [reference frame guide](references/look.md). Pick relevant examples from the new material, such as faces, foliage, white clothing, sea and sky, window light, or night signs. Check color space, viewer transforms, camera LUTs, and existing corrections. Set up color management for Log or HDR footage before matching exposure and white balance across cameras.
+3. Use native Color Adjustments or equivalent controls on the copy. Test a few shots first. Compare identical frames under the same viewing conditions. Read the [FCPXML workflow](references/workflow.md) before batch editing.
+4. Grade the visible shot. Split adjustment clips at B-roll boundaries and keep captions, shop names, addresses, and graphics above the grade. For moving shots, check the beginning, middle, end, and brightest frame. Watch adjacent cuts for sudden shifts.
 
-## 判断与处理
+## Make targeted corrections
 
-- **柔和复古**。先收反差，适度压亮部，稍抬暗部细节。暖色集中在中高光，白墙、白衣保留中性。原本就黄的室内少加暖。默认不用 Bloom、黑柔、发光或模糊。不要靠降低整个调整层的不透明度模拟柔光。
-- **荧光感**。确认是亮度还是色度问题。优先用矢量示波器和色相对饱和度曲线收窄刺眼的青蓝、亮绿、红招牌。只有全局滑杆时按镜头小步降低，回看嘴唇、肤色和商品。保留霓虹的局部亮点。
-- **绿叶发灰**。先撤销过量减饱和，检查偏洋红的中间调，再按需局部恢复黄绿与深绿的分离。避免把白衣染绿。草地、树荫、雨后叶片分别看。
-- **过曝**。按目标色域查看波形、RGB 分量和高光面积，区分持续大片白、瞬间闪白、发光物和镜面反射。先压 Highlights 和 Super Highlights，必要时少量降曝光并补阴影。先保护脸、衣料、白色商品和窗边，别因一盏灯压暗整场。源片通道已剪平时说明细节不可恢复。
-- **再通透一点**。只试一个代表镜头，先纠正偏色或局部灰雾，切换对照。东京双集曾撤回整片提亮方案，别默认把更亮、更饱和当成通透。
+- **Soft vintage look.** Ease contrast, roll off highlights, and lift shadow detail slightly. Add warmth mainly to the upper midtones and highlights. Keep white walls and clothing neutral. Use less warmth in yellow interiors. Leave bloom, diffusion, glow, and blur off by default. Avoid lowering adjustment clip opacity to simulate diffusion.
+- **Neon colors.** Determine whether brightness or chroma is driving the effect. Use the vectorscope and Hue vs Sat curves to isolate harsh cyan, bright green, or red signage. If only global controls are available, make small adjustments per shot. Recheck lips, skin, and products. Retain the brightest accents in neon lights.
+- **Gray foliage.** Ease off excessive desaturation and check for a magenta cast in the midtones. Restore separation between yellow-green and deep green locally. Keep white clothing neutral. Evaluate grass, shaded leaves, and wet foliage separately.
+- **Overexposure.** Inspect the waveform, RGB parade, and area of bright highlights in the target color space. Distinguish sustained clipping from a brief flash, a light source, or a reflection. Start with Highlights and Super Highlights. Lower exposure slightly and lift shadows only when needed. Protect faces, fabric, white products, and window detail. Avoid darkening a whole scene for one lamp. Explain when source clipping makes texture unrecoverable.
+- **More clarity.** Test one representative shot. Correct color casts or localized haze first, then toggle the correction for comparison. The brighter global pass was rejected on the Tokyo project. Avoid default increases in brightness or saturation.
 
-## 验收
+## Review and deliver
 
-- 用同帧确认主体亮度、绿色、肤色、暗部和高光纹理。抽查相邻镜头动态衔接。屏幕采样受显示转换影响，不能替代工程示波器。发现连续采样停滞或缺口时补看。
-- 对照主线顺序、源范围、时长、音频角色和关键帧、字幕启用状态及图形位置。只改调色和必要的版本名称。保留回退路径。
-- 尊重后台、静音和不导出的要求。用户操作时停止界面控制。空间紧张时优先用外盘、分批检查并清理本次临时采样。说明已写入的版本、已验证范围和未验证项，区分 XML 生成、实际导入、静帧检查与全片复看。
+- Compare matching frames for subject brightness, greens, skin, shadows, and highlight texture. Watch neighboring cuts in motion. Screen captures depend on display transforms. Use project scopes for measurements. Recheck gaps or frozen samples.
+- Verify storyline order, source ranges, duration, audio roles, keyframes, caption visibility, and graphic placement. Limit edits to grading and necessary version names. Preserve a rollback path.
+- Respect requests for background work, silent playback, and no export. Stop UI automation when the user takes control. When space is tight, sample in batches on external storage and clean up temporary samples from the current task. Report the version, checks performed, and remaining uncertainties. Distinguish XML creation, project import, still-frame checks, and full playback.

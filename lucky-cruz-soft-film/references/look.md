@@ -1,21 +1,23 @@
-# 东京双集实帧索引
+# Tokyo Walks reference frames
 
-来源为 2026-12-29《東京散步》英文双集的 Final Cut 检视器抽帧和 Tokyo_Duo_Highlights29.fcpxml。表内编号对应 [参数库](tokyo.csv) 的 project 和 layer，从 1 开始。前三张取自柔彩版，在最后的高光修正中该镜头参数未变。后两张来自高光修正版。截图用于判断风格，不能用于标定绝对色值。
+These Final Cut Pro viewer captures and the settings in `Tokyo_Duo_Highlights29.fcpxml` come from the English-language edition of *Tokyo Walks*, dated December 29, 2026. Project and layer numbers match the one-based indices in [tokyo.csv](tokyo.csv). The first three frames come from the Soft Film pass and retained the same settings through highlight correction. The last two come from the final highlight pass. Use the captures for visual guidance only. They cannot establish absolute color values.
 
-|集 / 层|场景|看什么|
-|---|---|---|
-|1 / 1|[七里滨](frames/Mutedshore.png)|天空柔蓝，海面反光仍清楚，深色衣服和海堤分开|
-|2 / 256|[雨后叶片](frames/Mutedleaf.png)|叶面偏银绿，背阴处仍是绿，黄色小花不刺眼|
-|2 / 263|[烘焙店](frames/Mutedroast.png)|铜色暖而不橙，浅衣和窗光没有青色荧光|
-|1 / 60|[浅草寺塔顶](frames/Lighttower.png)|天空大面积亮时控制白峰，别把屋檐压成黑块|
-|2 / 609|[游行白衣](frames/Lightwhite.png)|保护脸和衣服，保留背景的红色，不把白妆校成正常肤色|
+| Project / layer | Scene | What to look for |
+| --- | --- | --- |
+| 1 / 1 | [Shichirigahama](frames/Mutedshore.png) | Soft blue sky, distinct water reflections, and separation between dark clothing and the seawall. |
+| 2 / 256 | [Leaves after rain](frames/Mutedleaf.png) | Silvery green surfaces, green shadows, and small yellow flowers that stay subdued. |
+| 2 / 263 | [Coffee roastery](frames/Mutedroast.png) | Warm copper without an orange cast. Check light clothing and window light for excess cyan. |
+| 1 / 60 | [Temple roof in Asakusa](frames/Lighttower.png) | Control the white peak in the broad sky while preserving detail under the eaves. |
+| 2 / 609 | [White parade costume](frames/Lightwhite.png) | Protect faces and fabric, retain red in the background, and preserve intentional white makeup. |
 
-其他参数样例包括第一集第14层夜景、第26层红色招牌，第二集第314层低照度咖啡烘焙机。读取 CSV 时按表头取值。EV 为曝光，black 为黑点，super_highlights 为超高光，high、mid、shadow 分别为高光、中间调、阴影，w 与 t 为暖度和色调。数值是原生效果中的绝对参数。
+Other useful examples include a night scene at 1 / 14, a red sign at 1 / 26, and a coffee roaster in low light at 2 / 314.
 
-## 东京项目的调节记录
+Read the CSV by column name. The values are absolute native effect settings. `EV` means exposure, `black` means black point, and `super_highlights` controls the brightest highlights. The prefixes `high`, `mid`, and `shadow` identify the tonal range. The suffixes `w` and `t` mean warmth and tint.
 
-以下是该项目的相对改动，供拟定新镜头试调幅度。不要对最终参数再次叠加。
+## How the Tokyo grade evolved
 
-- 从自然绿版到柔彩版，按镜头鲜艳程度降低饱和约 3–9 个原生单位，口播通常最多减 4，绿植占比高时最多减 5。叶片镜头最终饱和度为 +2，海边首镜为 −22，体现原素材差异。
-- 从柔彩版到高光修正版，仅选中 100 处。轻、中、重三档的高光分别减 9、16、23，超高光减 13、22、31，阴影加 1、2、3。轻档不改曝光。少数强光人像降约 0.21 EV。第一集 59 处、第二集 41 处是历史结果，不是目标比例。
-- 先看当前片子已有的曝光和色彩管理。新素材从更小幅度试起，遇到肤色变脏、绿色发灰、窗外发闷或灯牌失去层次，回退对应参数。
+These changes describe the steps that produced the final settings. Applying them again would double the corrections.
+
+- **Natural Green to Soft Film.** Saturation fell by about 3–9 native units depending on the shot. Reductions generally stayed within 4 units for dialogue and 5 for foliage. Final saturation was +2 for the leaves and −22 for the opening beach shot.
+- **Highlight correction.** The editor adjusted 100 shots across the two episodes, 59 in the first and 41 in the second. Those counts are specific to this edit. Light, medium, and strong passes reduced Highlights by 9, 16, and 23 units, reduced Super Highlights by 13, 22, and 31, and raised Shadows by 1, 2, and 3 respectively. Light corrections left exposure unchanged. A few brightly lit portraits needed about −0.21 EV.
+- **New footage.** Check exposure and color management first. Start with smaller moves. Back off if skin turns muddy, foliage goes gray, windows look dull, or signs lose tonal separation.

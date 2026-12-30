@@ -1,34 +1,34 @@
 # Lucky & Cruz · Soft Film
 
-给旅行 Vlog 用的 Final Cut Pro 调色 Skill。柔化日景反差，收住偏亮的天空和荧光色，保留自然绿、肤色和暗部层次。
+A Codex skill for grading travel vlogs in Final Cut Pro. It softens daylight contrast, tames bright skies and neon colors, and preserves natural greens, skin tones, and shadow detail.
 
-## 调色前后 · 6 组同帧实拍
+## Before and after
 
-**左侧为调色前，右侧为柔彩胶片复核版。** 每组取自 Tokyo7 原成片与 Final Cut Pro 调色导出文件的同一帧。两侧使用相同的解码和缩放方式，没有为展示额外增强色差。点击图片可放大。
+**Original on the left, Soft Film on the right.** Each of the six comparisons pairs the same frame from the original Tokyo7 video and the graded Final Cut Pro export. Both sides use identical decoding and scaling settings. No additional color processing was applied for display. Click any image to enlarge it.
 
-### 街景 · 阴天的高光
+### City streets · Overcast skies
 
-沿着楼顶看天空，右侧的白色亮度更低，楼面与树影仍有层次。已经拍成纯白的区域无法靠调色还原纹理。
+Follow the roofline to see how the grade softens the bright sky while keeping the buildings and tree shadows distinct. A grade cannot recover texture that was clipped in the source.
 
-![东京路口、建筑与树影的同帧对照](assets/street.png)
+![Two Tokyo intersections under overcast skies, before and after grading](assets/street.png)
 
-### 夜景 · 街头广告屏
+### Night scenes · LED signs
 
-留意第一排屏幕下沿的白字和第二排蓝黄灯箱。亮色更柔和，楼体暗部仍然沉稳。
+Compare the white lettering along the bottom of the billboard in the first shot, then the blue and yellow panels in the second. The signs look softer while the buildings retain deep shadows.
 
-![东京夜间 LED 广告屏与彩色灯箱的同帧对照](assets/night.png)
+![Tokyo billboards and illuminated signs at night, before and after grading](assets/night.png)
 
-### 彩色灯光 · 紫蓝与青绿
+### Colored light · Violet and teal
 
-这两组最容易看出饱和度的变化。对照紫色岩壁的亮斑和青绿色背景，观察荧光感收敛后留下的色彩层次。
+Look at the bright patches on the violet rock face and the teal backdrop. These shots show how reducing saturation can reveal subtle color differences under intense lighting.
 
-![紫蓝灯光与青绿场景的同帧对照](assets/lights.png)
+![Violet and teal lighting, before and after grading](assets/lights.png)
 
-[查看更多对比图 · 绿植、黄色招牌与暖光室内](assets/before-after.png)
+[More comparisons featuring foliage, yellow signage, and warm interiors](assets/before-after.png)
 
-## 安装到 Codex
+## Install in Codex
 
-在 Mac 终端运行以下命令。若目标文件夹已存在，请先检查本地版本。
+Run these commands in Terminal on macOS. The copy step skips an existing installation. If you already have the skill, review your local changes before updating it.
 
 ```sh
 git clone https://github.com/cruzx/vlog-color.git
@@ -36,12 +36,12 @@ mkdir -p ~/.codex/skills
 test ! -e ~/.codex/skills/lucky-cruz-soft-film && cp -R vlog-color/lucky-cruz-soft-film ~/.codex/skills/
 ```
 
-重启 Codex，在新会话里指定项目或 FCPXML 文件，例如
+Restart Codex, open a new conversation, and specify the project or FCPXML file you want to grade.
 
-> 用 $lucky-cruz-soft-film 给这条旅行 Vlog 调色。保留原工程，先对照人物、绿植和街景的同帧效果，再逐镜检查亮部和饱和度。不要导出视频。
+> Use $lucky-cruz-soft-film to grade my travel vlog. Keep the original project intact. Compare matching frames of people, foliage, and city streets before reviewing highlights and saturation shot by shot. Leave the video unexported.
 
-## 工具与参考
+## Tools and references
 
-- [调色与验收流程](lucky-cruz-soft-film/SKILL.md)
-- [五张参考帧](lucky-cruz-soft-film/references/look.md)和 [1,652 组原生参数](lucky-cruz-soft-film/references/tokyo.csv)来自另一套《東京散步》双集精修工程。按场景参考，切勿按序号直接套用到新片。
-- [FCPXML 操作说明](lucky-cruz-soft-film/references/workflow.md)与 [Python 脚本](lucky-cruz-soft-film/scripts/grade.py)。脚本仅使用标准库，支持读取已有静态 Color Adjustments 参数，并按选定 CSV 行写入工程副本。不会自动控制 Final Cut 或渲染视频。
+- [Grading and review checklist](lucky-cruz-soft-film/SKILL.md)
+- [Five reference frames](lucky-cruz-soft-film/references/look.md) and [1,652 sets of native effect parameters](lucky-cruz-soft-film/references/tokyo.csv) from a separate two-episode project, *Tokyo Walks*. Use them as scene references. Layer numbers are specific to that edit.
+- [FCPXML workflow](lucky-cruz-soft-film/references/workflow.md) and [Python utility](lucky-cruz-soft-film/scripts/grade.py). The utility uses the Python standard library to read static Color Adjustments parameters and apply selected CSV rows to a project copy. It does not control Final Cut Pro or render video.

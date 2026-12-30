@@ -21,10 +21,10 @@ def collect(root):
                 d = {p.get('key'):p for p in pars}
                 key = (str(e),str(j),node.get('offset','0s'),node.get('duration',''))
                 if len(pars)!=14 or len(d)!=14 or any(len(p) or p.get('value') is None for p in pars):
-                    raise ValueError(f'非静态或不兼容参数 {key}，停止写入')
+                    raise ValueError(f'Unsupported or animated parameters at {key}. No output written.')
                 result[key] = [d[k] for k in KEYS]
     if not result:
-        raise ValueError('没有找到兼容的原生 Color Adjustments，请在副本上添加并重新读取')
+        raise ValueError('No compatible Color Adjustments found. Add the effect to a project copy and try again.')
     return result
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
@@ -33,7 +33,7 @@ def main():
     ap.add_argument('--apply',type=Path,help='CSV with selected rows and absolute values')
     args = ap.parse_args()
     root = ET.parse(args.input,parser=ET.XMLParser(target=ET.TreeBuilder(insert_comments=True,insert_pis=True))).getroot()
-    if root.tag != 'fcpxml':raise ValueError('需要纯 FCPXML')
+    if root.tag != 'fcpxml':raise ValueError('Expected a plain FCPXML file.')
     layers = collect(root)
     if not args.apply:
         with args.output.open('x',encoding='utf-8',newline='') as f:
@@ -41,11 +41,11 @@ def main():
             for key,ps in layers.items():w.writerow([*key,*[p.get('value') for p in ps]])
         print(len(layers),'layers')
         return
-    if args.output.suffix.lower()!='.fcpxml':raise ValueError('输出必须为 .fcpxml')
+    if args.output.suffix.lower()!='.fcpxml':raise ValueError('The output file must have a .fcpxml extension.')
     affected=set();seen=set()
     with args.apply.open(encoding='utf-8-sig',newline='') as f:
         rd=csv.reader(f)
-        if next(rd)!=HEAD:raise ValueError('CSV字段不匹配')
+        if next(rd)!=HEAD:raise ValueError('CSV column names or order do not match.')
         for row in rd:
             key=tuple(row[:4])
             if len(row)!=len(HEAD) or key not in layers or key in seen:raise ValueError(key)
@@ -56,12 +56,12 @@ def main():
                 if not math.isfinite(x) or abs(x)>(8 if i==0 else 100):raise ValueError((key,val))
                 if x!=float(p.get('value')):
                     p.set('value',val);affected.add(key[0])
-    if not affected:raise ValueError('没有参数变化')
+    if not affected:raise ValueError('No parameter changes detected.')
     for e,p in enumerate(root.iter('project'),1):
-        if str(e) in affected:p.set('name',p.get('name','')+'・柔彩膠片')
+        if str(e) in affected:p.set('name',p.get('name','')+' - Soft Film')
     for event in root.iter('event'):
-        if any(p.get('name','').endswith('・柔彩膠片') for p in event.iter('project')):
-            event.set('name',event.get('name','')+'・柔彩膠片')
+        if any(p.get('name','').endswith(' - Soft Film') for p in event.iter('project')):
+            event.set('name',event.get('name','')+' - Soft Film')
     payload=b'<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE fcpxml>\n'+ET.tostring(root,encoding='utf-8')
     ET.fromstring(payload)
     with args.output.open('xb') as f:f.write(payload)

@@ -1,9 +1,32 @@
-# Final Cut 工程副本操作
+# Grading a Final Cut Pro project copy
 
-脚本只用 Python 3 标准库。以下命令从技能目录运行，路径换成实际文件。使用普通 .fcpxml，若是 .fcpxmld 包，先确认内部 Info.fcpxml 和相对媒体引用。先读后写，禁止直接写资源库数据库。
+Run these commands from the skill directory with Python 3. The script uses only the standard library. Use a plain `.fcpxml` file. For an `.fcpxmld` bundle, first locate `Info.fcpxml` and check relative media paths. Never write directly to a Final Cut Pro library database.
 
-1. 读取现有原生 Color Adjustments。脚本识别指定效果 UID 和 14 个静态参数。没有这些参数时先在 Final Cut 副本建立原生调整层或直接手调。遇到关键帧、蒙版、复合片段、混合色域或未知插件，先人工检查适用范围。
-2. 执行 `python3 scripts/grade.py input.fcpxml current.csv`。project 为项目顺序，layer 为该项目内兼容效果的遍历序号，均从 1 开始。offset 和 duration 沿用父节点的原始时间，不能当成全片时间码。核对层对应的素材、可见区间和启用状态。
-3. 从 current.csv 复制选中行到 edits.csv，保留表头与前四列，填入希望得到的绝对值，空参数保留原值。新项目仅参考 tokyo.csv 中相应场景。禁止把整份东京参数库直接套给其他剪辑。哪怕序号和长度相同，画面也可能已换。
-4. 执行 `python3 scripts/grade.py input.fcpxml review.fcpxml --apply edits.csv`。只使用同一份未变化的输入。脚本拒绝覆盖已有文件，修改指定效果并给相关项目和事件名称加后缀。保留副本，留意 FCP 对原始 UID 的冲突提示。
-5. 再用脚本读取 review.fcpxml 至新的 CSV，逐行比对预期变化。使用与 XML 版本匹配的本地 DTD 校验，确认媒体路径、音画时码及字幕未变。XML 重新序列化会改变排版，按节点语义比对。只有实际导入后才可报告已在 Final Cut 应用。脚本不控制软件、不渲染成片。
+## 1. Inspect the existing grade
+
+The utility recognizes the native Color Adjustments effect by UID and reads 14 static parameters. If the effect is absent, add it to a project copy in Final Cut Pro or grade manually. Inspect keyframes, masks, compound clips, mixed color spaces, and unfamiliar plug-ins before deciding which layers to edit.
+
+```sh
+python3 scripts/grade.py input.fcpxml current.csv
+```
+
+The `project` column gives the project order. The `layer` column gives the order of compatible effects within that project. Both start at 1. The `offset` and `duration` fields preserve the original parent element's timing. They may differ from timeline timecode. Check the source clip, visible interval, and enabled state for each layer.
+
+## 2. Prepare the changes
+
+Copy the header and selected rows from `current.csv` into `edits.csv`. Preserve the first four columns. Enter absolute values for the parameters you want to change. Blank cells retain their existing values.
+
+Use only rows extracted from the same unchanged input file. The Tokyo reference CSV illustrates scene-specific settings. Never apply the entire table to another edit, even when the layer numbers and durations match.
+
+## 3. Write and verify a copy
+
+```sh
+python3 scripts/grade.py input.fcpxml review.fcpxml --apply edits.csv
+python3 scripts/grade.py review.fcpxml verified.csv
+```
+
+The script refuses to overwrite existing output files. It appends “Soft Film” to the names of affected projects and events. Keep the original and check for UID conflicts during import.
+
+Compare the re-read values against the intended changes. Validate the XML against the matching local DTD. Check media paths, video and audio timing, and caption state. Compare XML elements and attributes because serialization may change formatting.
+
+The script does not control Final Cut Pro or render video. Report that a grade has been applied in Final Cut Pro only after importing the copy and checking it there.
